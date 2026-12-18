@@ -1,8 +1,8 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** NOM Prénom
-**Numéro étudiant :** ETU0000
-**Binôme avec :** NOM Prénom (ETU0000)
+**Nom et prénom :** HERIMANANTSOA Ny Aina Rianala 
+**Numéro étudiant :** ETU003897
+**Binôme avec :** RAMAHERISON IKORIANTSOA Fitahiana Tsiferana (ETU004087)
 
 ## Règle
 
