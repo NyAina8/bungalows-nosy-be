@@ -25,6 +25,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12 13h19 | 2 | Majoration du week-end et arrondi tarifaire (R6) | `be71730` | 8/8 tests réussis | Cumul des coefficients et arrondi entier |
 | 7 | 18/12 13h31 | 2 | Validation de la durée minimale du séjour (R7) | `4fa634f` | 10 tests PHP et 5 tests HTTP réussis | Priorité à la période de Noël et cumul des erreurs |
 | 8 | 18/12 14h51 | 2 | Intégration des calculs du devis (R5 à R12) | `7b6ccdc` | 9/9 scénarios du TP réussis | Centralisation des calculs dans Devis.php pour réutilisation au niveau 3 |
+| 9 | 18/12 15h28 | 3 | Calcul des pénalités d'annulation (R13) | `be67798` | 13/13 tests réussis | Table de décision, pénalité, remboursement et reste à payer |
 
 ## Relectures croisées
 
