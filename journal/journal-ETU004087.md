@@ -23,6 +23,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12/2026 12:17 | 1 | R2.3 : possibilité d’ignorer une réservation par son identifiant | `77af5c8` | 8 tests R2.3 réussis ; 17 tests R2.1 et 10 tests R2.2 toujours réussis | Paramètre optionnel ; requête SQL paramétrée ; fermetures toujours contrôlées |
 | 4 | 18/12/2026 13h47 | 2 | R8 : remise selon la durée du séjour | `52a57d3` | 8 tests réussis, aucun échec : 1 et 6 nuits → 0 % ; 7, 8 et 13 nuits → 10 % ; 14, 15 et 30 nuits → 15 % | Ajout de Remises::tauxDuree ; seuil de 14 nuits vérifié en premier |
 | 5 | 18/12/2026 14h10 | 2 | R9 : calcul de la remise de fidélité | `45f66ec` | 15 tests R9 et 8 tests R8 réussis, aucun échec | Séjours confirmés terminés uniquement ; courriel normalisé ; fidélité exclue en haute saison |
+| 6 | 18/12/2026 14h19 | 2 | R10 : choix de la remise sans cumul | `c8b47ff` | 12 tests R10 réussis, aucun échec : exemples du TP, égalité des taux et arrondis | Taux le plus fort retenu ; priorité à la durée en cas d’égalité ; calcul en entiers |
 
 ## Relectures croisées
 
