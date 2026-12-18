@@ -67,7 +67,16 @@ final class Reservation
         } finally {
             // Exécuté aussi lors d'un refus ou d'une exception de calcul/insertion.
             if ($transactionOuverte) {
-                $db->exec('ROLLBACK');
+                try {
+                    $db->exec('ROLLBACK');
+                } catch (PDOException $nettoyage) {
+                    // RAISE(ROLLBACK) peut avoir déjà annulé la transaction SQLite.
+                    // Seule cette absence de transaction est sans effet à nettoyer.
+                    if (($nettoyage->errorInfo[1] ?? null) !== 1
+                        || ($nettoyage->errorInfo[2] ?? null) !== 'cannot rollback - no transaction is active') {
+                        throw $nettoyage;
+                    }
+                }
             }
         }
     }

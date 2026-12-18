@@ -187,16 +187,39 @@ tester('Exception d’insertion : annulation des effets SQL et transaction ferm�
     transactionFermee($db);
 });
 
+tester('RAISE(ROLLBACK) : exception initiale conservée et connexion réutilisable', function () {
+    $db = baseTest();
+    $db->exec("CREATE TRIGGER annulation_auto BEFORE INSERT ON reservation BEGIN
+        UPDATE bungalow SET nom = 'EFFET A ANNULER' WHERE id = 2;
+        SELECT RAISE(ROLLBACK, 'ANNULATION_AUTO_TEST'); END");
+    $exception = null;
+    try {
+        Reservation::reserver($db, demandeTest(), '2026-12-18');
+    } catch (PDOException $erreur) {
+        $exception = $erreur;
+    }
+    egal($exception?->errorInfo[2], 'ANNULATION_AUTO_TEST');
+    egal($db->query('SELECT nom FROM bungalow WHERE id = 2')->fetchColumn(), 'Vanille');
+    egal((int) $db->query('SELECT COUNT(*) FROM reservation')->fetchColumn(), 10);
+    transactionFermee($db);
+    $db->exec('DROP TRIGGER annulation_auto');
+    egal(Reservation::reserver($db, demandeTest(), '2026-12-18')['erreurs'], []);
+});
+
 // Instrumentation de la même connexion pour simuler les exceptions et vérifier
 // que les lectures de validation, de devis et de disponibilité sont sous verrou.
 final class PdoTestReservation extends PDO
 {
     public array $trace = [];
     public ?string $echec = null;
+    public ?PDOException $erreurRollback = null;
 
     public function exec(string $statement): int|false
     {
         $this->trace[] = $statement;
+        if ($statement === 'ROLLBACK' && $this->erreurRollback !== null) {
+            throw $this->erreurRollback;
+        }
         if ($this->echec === 'COMMIT' && $statement === 'COMMIT') {
             throw new RuntimeException('ECHEC_COMMIT_TEST');
         }
@@ -223,6 +246,25 @@ function baseInstrumentee(): PdoTestReservation
     $db->trace = [];
     return $db;
 }
+
+tester('Une véritable erreur de nettoyage reste visible', function () {
+    $db = baseInstrumentee();
+    $db->echec = 'SELECT prix_base';
+    $nettoyage = new PDOException('ECHEC_NETTOYAGE_TEST');
+    $nettoyage->errorInfo = ['HY000', 1, 'ECHEC_NETTOYAGE_TEST'];
+    $db->erreurRollback = $nettoyage;
+    $exception = null;
+    try {
+        Reservation::reserver($db, demandeTest(), '2026-12-18');
+    } catch (PDOException $erreur) {
+        $exception = $erreur;
+    } finally {
+        $db->erreurRollback = null;
+        $db->exec('ROLLBACK');
+    }
+    egal($exception, $nettoyage);
+    transactionFermee($db);
+});
 
 foreach (['SELECT * FROM bungalow', 'SELECT prix_base', 'COMMIT'] as $point) {
     tester("Exception pendant $point : rollback et connexion réutilisable", function () use ($point) {
