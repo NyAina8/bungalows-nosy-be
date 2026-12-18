@@ -26,6 +26,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 6 | 18/12/2026 14h19 | 2 | R10 : choix de la remise sans cumul | `c8b47ff` | 12 tests R10 réussis, aucun échec : exemples du TP, égalité des taux et arrondis | Taux le plus fort retenu ; priorité à la durée en cas d’égalité ; calcul en entiers |
 | 7 | 18/12/2026 14h30 | 2 | R11 : calcul de la taxe de séjour | `79c04b9` | 10 tests réussis, aucun échec : nombre d’adultes, durées de 1 à 30 nuits et plafond de 7 nuits | 2 000 Ar par adulte et par nuit ; enfants exonérés ; taxe indépendante des remises |
 | 8 | 18/12/2026 14h42 | 2 | R12 : calcul de l’acompte | `3153029` | 18 tests R12 et 10 tests R11 réussis, aucun échec | 30 % du net hors taxe, arrondi au millier supérieur et plafonné au net ; net entier si arrivée dans moins de 7 jours |
+| 9 | 18/12/2026 16h06 (+03:00, heure du commit) | 3 | R15 : réservation sécurisée et route POST /reserver | `06afda4` | 33 tests R15, 98 tests existants et 12 tests HTTP isolés réussis, aucun échec final | Même PDO pour BEGIN IMMEDIATE, validation, devis et insertion ; COMMIT/ROLLBACK SQL ; montants recalculés ; bouton activé sur devis valide |
 
 ## Relectures croisées
 
