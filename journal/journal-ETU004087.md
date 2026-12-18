@@ -18,7 +18,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | N° | Date et heure | Niveau | Tâche réalisée | Hash du commit | Jeu d'essai vérifié | Remarque |
 |---|---|---|---|---|---|---|
 | 0 | *(exemple)* 18/12 10h50 | 1 | Contrôle de capacité (R3) | `a1b2c3d` | Vanille 2/5 : refus | Oubli de l'arrondi supérieur, corrigé |
-| 1 | | | | | | |
+| 1 | 18/12/2026 11h58 | 1 | R2.1 : contrôle du chevauchement des réservations confirmées dans Disponibilite.php | `5d3b6de` | 17 tests réussis : chevauchements, séjours identiques ou inclus, bornes communes, autre bungalow, réservation annulée et base vide | Requête SQL paramétrée ; arrivée incluse et départ exclu |
 | 2 | | | | | | |
 | 3 | | | | | | |
 

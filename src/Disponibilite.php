@@ -8,7 +8,8 @@ use PDO;
 final class Disponibilite
 {
     /**
-     * Vérifie les réservations confirmées, pour un bungalow et des dates déjà validés.
+     * Vérifie les réservations confirmées et les fermetures,
+     * pour un bungalow et des dates déjà validés.
      * L'arrivée est incluse et le départ est exclu.
      */
     public static function estDisponible(
@@ -18,9 +19,15 @@ final class Disponibilite
         string $depart
     ): bool {
         $requete = $db->prepare(
-            "SELECT COUNT(*) FROM reservation
+            "SELECT COUNT(*) FROM (
+                 SELECT id_bungalow, arrivee, depart
+                 FROM reservation
+                 WHERE statut = 'CONFIRMEE'
+                 UNION ALL
+                 SELECT id_bungalow, debut AS arrivee, fin AS depart
+                 FROM fermeture
+             ) AS periodes
              WHERE id_bungalow = :id_bungalow
-               AND statut = 'CONFIRMEE'
                AND arrivee < :depart
                AND depart > :arrivee"
         );
