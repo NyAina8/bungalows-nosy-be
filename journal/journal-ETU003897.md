@@ -35,7 +35,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | `5d3b6de` | Chevauchements correctement gérés. 17 tests réussis. | Aucun correctif nécessaire |
 | 1 | `ec500e3` | Fermetures et bornes correctement gérées avec UNION ALL. 10 tests réussis. | Aucun correctif nécessaire |
 | 1 | `77af5c8` | Exclusion de réservation correcte. 8 tests réussis. Erreur de transcription dans le journal B signalée. | `c8121f9` |
-| 2 | | | |
+| 2 | `52a57d3` | R8 : seuils corrects. 8/8 tests réussis. | Aucun correctif nécessaire |
+| 2 | `45f66ec` | R9 : fidélité conforme. 15/15 tests réussis. Heure du journal à corriger. | `9013f5b` |
+| 2 | `c8b47ff` | R10 : non-cumul et arrondis corrects. 12/12 tests réussis. | Aucun correctif nécessaire |
+| 2 | `79c04b9` | R11 : taxe conforme. 10/10 tests réussis. Heure du journal à corriger. | `9013f5b` |
+| 2 | `3153029` | R12 : acompte conforme. 18/18 tests réussis. | Aucun correctif nécessaire |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
