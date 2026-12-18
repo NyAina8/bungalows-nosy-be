@@ -22,9 +22,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | 18/12/2026 12:10 | 1 | R2.2 : contrôle des périodes de fermeture | `ec500e3` | 10 tests de fermeture réussis, dont les 3 cas Vanille demandés ; 17 tests R2.1 toujours réussis | Requête SQL paramétrée ; début inclus et fin exclue |
 | 3 | 18/12/2026 12:17 | 1 | R2.3 : possibilité d’ignorer une réservation par son identifiant | `77af5c8` | 8 tests R2.3 réussis ; 17 tests R2.1 et 10 tests R2.2 toujours réussis | Paramètre optionnel ; requête SQL paramétrée ; fermetures toujours contrôlées |
 | 4 | 18/12/2026 13h47 | 2 | R8 : remise selon la durée du séjour | `52a57d3` | 8 tests réussis, aucun échec : 1 et 6 nuits → 0 % ; 7, 8 et 13 nuits → 10 % ; 14, 15 et 30 nuits → 15 % | Ajout de Remises::tauxDuree ; seuil de 14 nuits vérifié en premier |
-| 5 | 18/12/2026 14h10 | 2 | R9 : calcul de la remise de fidélité | `45f66ec` | 15 tests R9 et 8 tests R8 réussis, aucun échec | Séjours confirmés terminés uniquement ; courriel normalisé ; fidélité exclue en haute saison |
+| 5 | 18/12/2026 14h08 | 2 | R9 : calcul de la remise de fidélité | `45f66ec` | 15 tests R9 et 8 tests R8 réussis, aucun échec | Séjours confirmés terminés uniquement ; courriel normalisé ; fidélité exclue en haute saison |
 | 6 | 18/12/2026 14h19 | 2 | R10 : choix de la remise sans cumul | `c8b47ff` | 12 tests R10 réussis, aucun échec : exemples du TP, égalité des taux et arrondis | Taux le plus fort retenu ; priorité à la durée en cas d’égalité ; calcul en entiers |
-| 7 | 18/12/2026 14:31 | 2 | R11 : calcul de la taxe de séjour | `79c04b9` | 10 tests réussis, aucun échec : nombre d’adultes, durées de 1 à 30 nuits et plafond de 7 nuits | 2 000 Ar par adulte et par nuit ; enfants exonérés ; taxe indépendante des remises |
+| 7 | 18/12/2026 14h30 | 2 | R11 : calcul de la taxe de séjour | `79c04b9` | 10 tests réussis, aucun échec : nombre d’adultes, durées de 1 à 30 nuits et plafond de 7 nuits | 2 000 Ar par adulte et par nuit ; enfants exonérés ; taxe indépendante des remises |
 | 8 | 18/12/2026 14h42 | 2 | R12 : calcul de l’acompte | `3153029` | 18 tests R12 et 10 tests R11 réussis, aucun échec | 30 % du net hors taxe, arrondi au millier supérieur et plafonné au net ; net entier si arrivée dans moins de 7 jours |
 
 ## Relectures croisées
@@ -36,8 +36,11 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | ​ 57ca368 ⁠ | Validation des dates correcte, format strict et arrivée aujourd'hui autorisée. | Aucun correctif nécessaire |
 | 1 | ​ 223ac93 ⁠ | Calcul de capacité et arrondi supérieur corrects. | Aucun correctif nécessaire |
 | 1 | ​ a79daba ⁠ | Durée maximale et nombre minimal d'adultes correctement contrôlés. | Aucun correctif nécessaire |
-| 1 | ​ 27aa38f ⁠ | Intégration correcte des validations et de R2. 15 tests HTTP, 9 cas supplémentaires et 35 tests R2 réussis. | Aucun correctif nécess
-| 2 | | | |
+| 1 | ​ 27aa38f ⁠ | Intégration correcte des validations et de R2. 15 tests HTTP, 9 cas supplémentaires et 35 tests R2 réussis. | Aucun correctif nécessaire |
+| 2 | `09659cd` | Relecture assistée par Codex de R5 : bornes des saisons et changement d’année corrects ; 14 vérifications réussies. | Aucun correctif nécessaire sur les cas vérifiés |
+| 2 | `be71730` | Relecture assistée par Codex de R6 : vendredi et samedi majorés, coefficients multipliés et arrondi entier corrects ; 8 vérifications réussies. | Aucun correctif nécessaire sur les cas vérifiés |
+| 2 | `4fa634f` | Relecture assistée par Codex de R7 : minimum calculé sur toutes les nuits, priorité à Noël et départ exclu ; 10 vérifications du minimum et 5 validations en mémoire réussies. R7 et R2 sont contrôlés sans retour anticipé entre eux. | Aucun correctif nécessaire sur les cas vérifiés |
+| 2 | `7b6ccdc` | Relecture assistée par Codex de l’intégration R5 à R12 : validation avant calcul dans la route, ordre des calculs correct ; 9 scénarios Devis du TP réussis, totaux et détails cohérents. Les 98 tests du dépôt passent également. | Aucun correctif nécessaire sur les cas vérifiés |
 | 3 | | | |
 
 ## Étiquettes de fin de niveau posées par moi
