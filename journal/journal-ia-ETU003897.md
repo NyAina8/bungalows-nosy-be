@@ -1,35 +1,32 @@
 # Journal d'usage de l'IA individuel
 
-**Nom et prénom :** HERIMANANTSOA Ny Aina Rianala 
-**Numéro étudiant :** ETU003897
+**Nom et prénom :** HERIMANANTSOA Ny Aina Rianala  
+**Numéro étudiant :** ETU003897  
 **Binôme avec :** RAMAHERISON IKORIANTSOA Fitahiana Tsiferana (ETU004087)
 
 ## Règle
 
 L'usage d'un assistant IA est **autorisé, à condition de le déclarer** dans ce journal. Vous restez responsable du code livré : vous devez pouvoir l'expliquer et le modifier en séance.
 
-À déclarer : chaque échange qui a influencé le code, les jeux d'essai, la table de décision, les notes ou les réponses aux questions. Une ligne par échange important (pas par message). Si vous n'avez pas utilisé d'IA, écrivez-le en une phrase dans la section « Journal ».
-
-## Mode d'emploi
-
-Copiez ce modèle sous le nom `journal-ia-ETU` suivi de **votre** numéro, par exemple `journal/journal-ia-ETU1234.md`. Chaque personne du binôme tient son propre fichier. Validez-le et poussez-le avec le reste (`git push`) : il fait partie du dépôt public.
-
 ## Journal
 
 | N° | Heure | Outil et modèle | Demande (résumé en une phrase) | Réponse : gardée, modifiée ou rejetée | Vos modifications | Vérification faite (jeu d'essai, relecture) | Hash du commit |
 |---|---|---|---|---|---|---|---|
-| 0 |  | |  |  |  |  |  |
-| 1 | | | | | | | |
-| 2 | | | | | | | |
-| 3 | | | | | | | |
+| 1 | 11h26–12h33 | ChatGPT | Validation des contraintes du séjour et intégration du devis | Gardée | Intégration dans FlightPHP | Tests PHP et HTTP | `57ca368`, `223ac93`, `a79daba`, `27aa38f` |
+| 2 | 13h08–13h31 | ChatGPT | Calcul des tarifs saisonniers, coefficients multiplicatifs, arrondis et durée minimale | Gardée | Intégration dans Tarification et Validation | 37 tests réussis | `09659cd`, `be71730`, `4fa634f` |
+| 3 | 14h51 | ChatGPT | Construction du devis avec les remises, la taxe et l'acompte | Gardée | Adaptation des données transmises à la vue | Tests des scénarios du niveau 2 | `7b6ccdc` |
+| 4 | 15h28–15h33 | ChatGPT | Construction de la table de décision, calcul des pénalités et doublement des seuils en haute saison | Gardée | Réutilisation des méthodes de tarification | 29 tests réussis | `be67798`, `afff87a` |
+| 5 | 15h46 | ChatGPT | Annulation logique des réservations et gestion des refus | Gardée | Intégration de la route d'annulation | 5 tests réussis | `9add80a` |
+| 6 | 11h26–16h27 (plage approximative) | ChatGPT et Codex (modèles non relevés) | Analyse du sujet, organisation, conception des tests, relectures techniques et documentation | Gardée | Adaptation au projet et vérification des propositions | Tests et relectures croisées des trois niveaux | `ae26bf9`, `e63d6ae`, `e63f57c`, `6f827ab` |
 
-## Bilan personnel (trois à cinq lignes)
+## Bilan personnel
 
-1. Un cas où l'IA s'est trompée, et comment vous l'avez repéré :
-2. Une chose comprise grâce à elle :
-3. Une règle (R1 à R15) que vous savez maintenant expliquer sans elle :
+1. Aucun bogue majeur provenant directement du code proposé par l'IA n'a été identifié à ce stade. Les propositions ont été vérifiées à l'aide de tests.
+2. J'ai mieux compris la séparation entre la logique métier et les routes, ainsi que l'utilisation des requêtes préparées.
+3. Je sais expliquer R13 et R14, notamment le calcul des pénalités et le doublement des seuils d'annulation en haute saison.
+4. J'ai également compris l'importance des tests aux valeurs limites pour vérifier les règles métier.
 
 ## Déclaration
 
-- [ ] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
+- [x] Ce journal est complet : tous les usages de l'IA qui ont influencé mon travail y figurent.
 - [ ] Je peux expliquer l'ensemble du code livré.
