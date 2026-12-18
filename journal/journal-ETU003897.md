@@ -19,7 +19,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 |---|---|---|---|---|---|---|
 | 1 | 18/12 11h26 | 1 | Validation des dates (R1) | `57ca368` | 6 tests réussis : dates invalides, arrivée passée, départ égal à l'arrivée et séjours valides | Réutilisation de Dates::lire() |
 | 2 | 18/12 11h36 | 1 | Contrôle de capacité (R3) | `223ac93` | 3 tests réussis : Ylang 2/1 refusé, Vanille 2/4 accepté, Vanille 2/5 refusé | Arrondi supérieur avec intdiv() |
-| 3 | | | | | | |
+| 3 | 18/12 11h41 | 1 | Contrôle de durée et du nombre d'adultes (R4) | `a79daba` | 5 tests réussis : durée, adultes, erreurs cumulées et enfants négatifs | Réutilisation de Dates::ecartJours() |
 | 4 | | | | | | |
 
 ## Relectures croisées
