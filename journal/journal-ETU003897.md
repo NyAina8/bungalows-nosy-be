@@ -28,7 +28,9 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 
 | Niveau | Hash relu | Remarque faite à l'autre | Suite donnée (hash) |
 |---|---|---|---|
-| 1 | | | |
+| 1 | `5d3b6de` | Chevauchements correctement gérés. 17 tests réussis. | Aucun correctif nécessaire |
+| 1 | `ec500e3` | Fermetures et bornes correctement gérées avec UNION ALL. 10 tests réussis. | Aucun correctif nécessaire |
+| 1 | `77af5c8` | Exclusion de réservation correcte. 8 tests réussis. Erreur de transcription dans le journal B signalée. | En attente |
 | 2 | | | |
 | 3 | | | |
 
