@@ -2,6 +2,7 @@
 declare(strict_types=1);
 
 namespace Bungalows;
+use PDO;
 
 final class Validation
 {
@@ -63,6 +64,65 @@ final class Validation
 
         if ($enfants < 0) {
             $erreurs[] = "Le nombre d'enfants ne peut pas être négatif.";
+        }
+
+        return $erreurs;
+    }
+
+    public static function validerDemande(
+        PDO $db,
+        array $demande,
+        string $jour
+    ): array {
+        $erreurs = self::validerDates(
+            $demande['arrivee'],
+            $demande['depart'],
+            $jour
+        );
+
+        if (!empty($erreurs)) {
+            return $erreurs;
+        }
+
+        $requete = $db->prepare(
+            'SELECT * FROM bungalow WHERE id = :id'
+        );
+
+        $requete->execute([
+            'id' => $demande['id_bungalow']
+        ]);
+
+        $bungalow = $requete->fetch(PDO::FETCH_ASSOC);
+
+        if (!$bungalow) {
+            return ['Bungalow inconnu.'];
+        }
+
+        $erreurs = array_merge(
+            self::validerSejour(
+                $demande['arrivee'],
+                $demande['depart'],
+                $demande['adultes'],
+                $demande['enfants']
+            ),
+            self::validerCapacite(
+                $demande['adultes'],
+                $demande['enfants'],
+                (int) $bungalow['capacite']
+            )
+        );
+
+        if (!empty($erreurs)) {
+            return $erreurs;
+        }
+
+        if (!Disponibilite::estDisponible(
+            $db,
+            $demande['id_bungalow'],
+            $demande['arrivee'],
+            $demande['depart']
+        )) {
+            $erreurs[] = 'Le bungalow est indisponible pour cette période.';
         }
 
         return $erreurs;
