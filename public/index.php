@@ -8,6 +8,7 @@ use Bungalows\Base;
 use Bungalows\Validation;
 use Bungalows\Devis;
 use Bungalows\Annulation;
+use Bungalows\Reservation;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -92,12 +93,42 @@ Flight::route('POST /devis', function () {
         ];
 
         $resultat['detail'] = $devis['detail'];
+        $resultat['reservable'] = true;
     }
 
     page([
         'saisie' => $saisie,
         'jour' => $jour,
         'resultat' => $resultat
+    ]);
+});
+
+Flight::route('POST /reserver', function () {
+    $saisie = demande();
+    $jour = jourDuFormulaire();
+
+    try {
+        $reservation = Reservation::reserver(Base::ouvrir(), $saisie, $jour);
+    } catch (Throwable $erreur) {
+        error_log((string) $erreur);
+        $reservation = [
+            'erreurs' => ['La réservation a échoué. Veuillez réessayer.'],
+            'id' => null,
+        ];
+    }
+
+    page([
+        'saisie' => $saisie,
+        'jour' => $jour,
+        'message' => $reservation['erreurs'] === []
+            ? ['type' => 'ok', 'texte' => 'Réservation confirmée n° ' . $reservation['id'] . '.']
+            : null,
+        'resultat' => [
+            'erreurs' => $reservation['erreurs'],
+            'lignes' => [],
+            'detail' => [],
+            'reservable' => false,
+        ],
     ]);
 });
 
