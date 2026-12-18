@@ -37,11 +37,15 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 1 | ​ 223ac93 ⁠ | Calcul de capacité et arrondi supérieur corrects. | Aucun correctif nécessaire |
 | 1 | ​ a79daba ⁠ | Durée maximale et nombre minimal d'adultes correctement contrôlés. | Aucun correctif nécessaire |
 | 1 | ​ 27aa38f ⁠ | Intégration correcte des validations et de R2. 15 tests HTTP, 9 cas supplémentaires et 35 tests R2 réussis. | Aucun correctif nécessaire |
-| 2 | `09659cd` | Relecture assistée par Codex de R5 : bornes des saisons et changement d’année corrects ; 14 vérifications réussies. | Aucun correctif nécessaire sur les cas vérifiés |
-| 2 | `be71730` | Relecture assistée par Codex de R6 : vendredi et samedi majorés, coefficients multipliés et arrondi entier corrects ; 8 vérifications réussies. | Aucun correctif nécessaire sur les cas vérifiés |
-| 2 | `4fa634f` | Relecture assistée par Codex de R7 : minimum calculé sur toutes les nuits, priorité à Noël et départ exclu ; 10 vérifications du minimum et 5 validations en mémoire réussies. R7 et R2 sont contrôlés sans retour anticipé entre eux. | Aucun correctif nécessaire sur les cas vérifiés |
-| 2 | `7b6ccdc` | Relecture assistée par Codex de l’intégration R5 à R12 : validation avant calcul dans la route, ordre des calculs correct ; 9 scénarios Devis du TP réussis, totaux et détails cohérents. Les 98 tests du dépôt passent également. | Aucun correctif nécessaire sur les cas vérifiés |
+| 2 | `09659cd` | R5 relu selon tp-etudiant.md : 17 vérifications réussies sur les bornes des saisons, le changement d’année et le 29 février. Aucun défaut fonctionnel constaté. Heure du journal A : 13h08, contre 16h08 +03:00 dans Git. | Fuseau du journal A à préciser ; ce point n’est pas explicitement résolu par `e526a41` |
+| 2 | `be71730` | R6 relu : 17 vérifications réussies sur les sept jours de la semaine, les coefficients multiplicatifs, les arrondis et le détail des nuits. Heure du journal A : 13h19, contre 16h19 +03:00 dans Git. | Fuseau du journal A à préciser ; ce point n’est pas explicitement résolu par `e526a41` |
+| 2 | `4fa634f` | R7 relu : 14 cas de minimum et 5 cas de refus/priorité réussis ; saisons traversées, Noël, deux années et départ exclu corrects. Cumul R7/R2 vérifié en mémoire. Heure du journal A : 13h31, contre 16h31 +03:00 dans Git. | Fuseau du journal A à préciser ; ce point n’est pas explicitement résolu par `e526a41` |
+| 2 | `7b6ccdc` | Intégration R5 à R12 relue : les 9 scénarios du TP passent en PHP et en HTTP, avec montants, remises et détails conformes. Les 15 cas du niveau 1 passent aussi en PHP et HTTP. Aucun correctif fonctionnel nécessaire. | `e526a41` : heure d’intégration corrigée de 17h51 à 14h51 ; fuseau non précisé. Journal IA de A toujours vide |
 | 3 | | | |
+
+Bilan de la relecture approfondie du niveau 2 : **205 exécutions de cas réussies, aucun échec** — 98 tests existants, 77 cas temporaires PHP (17 R5, 17 R6, 14 R7, 5 refus/priorités, 15 niveau 1, 9 devis) et 30 requêtes POST /devis (9 devis, 15 cas du niveau 1, 3 cas R7 du sujet et 3 cas d’erreurs/bungalow inconnu). Certains scénarios sont vérifiés à la fois en PHP et en HTTP ; ce total ne désigne pas 205 scénarios distincts. Vérifications temporaires exécutées sans créer de fichier ; base SQLite inchangée.
+
+Suivi documentaire après récupération de `e526a41` le 18/12/2026 : ce commit ne modifie que l’heure d’intégration dans le journal de A. Les quatre heures du niveau 2 présentent maintenant un écart uniforme de trois heures avec les horodatages Git en +03:00, compatible avec des heures de journal en UTC ; cette convention reste à expliciter par A. Le journal IA de A demeure vide : A doit y déclarer ses usages réels ou l’absence d’usage d’IA. Ces points restent ouverts ; aucune modification des fichiers de A n’a été effectuée par B lors de ce suivi.
 
 ## Étiquettes de fin de niveau posées par moi
 
