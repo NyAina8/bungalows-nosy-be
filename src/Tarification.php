@@ -26,4 +26,36 @@ final class Tarification
 
         return 100;
     }
+
+    public static function pourcentageWeekend(string $date): int
+    {
+        $jour = (int) Dates::lire($date)->format('N');
+
+        return in_array($jour, [5, 6], true) ? 120 : 100;
+    }
+
+    public static function prixNuit(int $prixBase, string $date): int
+    {
+        return intdiv(
+            $prixBase
+            * self::pourcentageSaison($date)
+            * self::pourcentageWeekend($date)
+            + 5000,
+            10000
+        );
+    }
+
+    public static function detailNuits(
+        int $prixBase,
+        string $arrivee,
+        string $depart
+    ): array {
+        $detail = [];
+
+        foreach (Dates::nuits($arrivee, $depart) as $date) {
+            $detail[] = [$date, self::prixNuit($prixBase, $date)];
+        }
+
+        return $detail;
+    }
 }
