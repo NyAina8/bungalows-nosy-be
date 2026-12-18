@@ -6,6 +6,7 @@ require __DIR__ . '/../vendor/autoload.php';
 
 use Bungalows\Base;
 use Bungalows\Validation;
+use Bungalows\Devis;
 
 Flight::set('flight.views.path', __DIR__ . '/../app/views');
 
@@ -64,22 +65,38 @@ Flight::route('POST /devis', function () {
     $jour = jourDuFormulaire();
 
     $erreurs = Validation::validerDemande(
-        $db,
-        $saisie,
-        $jour
+        $db, $saisie, $jour
     );
+
+    $resultat = [
+        'erreurs' => $erreurs,
+        'lignes' => [],
+        'detail' => [],
+        'reservable' => false
+    ];
+
+    if (empty($erreurs)) {
+        $devis = Devis::calculer($db, $saisie, $jour);
+
+        $resultat['lignes'] = [
+            ['Nombre de nuits', (string) $devis['nbNuits']],
+            ['Sous-total', $devis['sousTotal']],
+            ['Type de remise', $devis['remise']['type']],
+            ['Taux de remise', $devis['remise']['taux'] . ' %'],
+            ['Montant de la remise', $devis['remise']['montant']],
+            ['Net hors taxe', $devis['net']],
+            ['Taxe de séjour (sur place)', $devis['taxe']],
+            ['Total', $devis['total']],
+            ['Acompte', $devis['acompte']]
+        ];
+
+        $resultat['detail'] = $devis['detail'];
+    }
 
     page([
         'saisie' => $saisie,
         'jour' => $jour,
-        'resultat' => [
-            'erreurs' => $erreurs,
-            'lignes' => empty($erreurs)
-                ? [['Validation', 'Demande acceptable']]
-                : [],
-            'detail' => [],
-            'reservable' => false
-        ]
+        'resultat' => $resultat
     ]);
 });
 
