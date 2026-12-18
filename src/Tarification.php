@@ -58,4 +58,26 @@ final class Tarification
 
         return $detail;
     }
+
+    public static function minimumNuits(
+        string $arrivee,
+        string $depart
+    ): int {
+        $minimum = 1;
+
+        foreach (Dates::nuits($arrivee, $depart) as $date) {
+            $moisJour = substr($date, 5, 5);
+
+            if ($moisJour >= '12-24' || $moisJour <= '01-01') {
+                return 5;
+            }
+
+            if (self::pourcentageSaison($date) === 150) {
+                $minimum = 3;
+            }
+        }
+
+        return $minimum;
+    }
+
 }

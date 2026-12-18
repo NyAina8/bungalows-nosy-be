@@ -116,6 +116,20 @@ final class Validation
             return $erreurs;
         }
 
+        $minimum = Tarification::minimumNuits(
+            $demande['arrivee'],
+            $demande['depart']
+        );
+
+        $nbNuits = Dates::ecartJours(
+            $demande['arrivee'],
+            $demande['depart']
+        );
+
+        if ($nbNuits < $minimum) {
+            $erreurs[] = "Le séjour doit durer au moins $minimum nuits.";
+        }
+
         if (!Disponibilite::estDisponible(
             $db,
             $demande['id_bungalow'],
