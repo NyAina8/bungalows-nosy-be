@@ -44,4 +44,27 @@ final class Validation
 
         return [];
     }
+
+    public static function validerSejour(
+        string $arrivee,
+        string $depart,
+        int $adultes,
+        int $enfants
+    ): array {
+        $erreurs = [];
+
+        if (Dates::ecartJours($arrivee, $depart) > 30) {
+            $erreurs[] = "Le séjour ne peut pas dépasser 30 nuits.";
+        }
+
+        if ($adultes < 1) {
+            $erreurs[] = "Il faut au moins un adulte.";
+        }
+
+        if ($enfants < 0) {
+            $erreurs[] = "Le nombre d'enfants ne peut pas être négatif.";
+        }
+
+        return $erreurs;
+    }
 }
