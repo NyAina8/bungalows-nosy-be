@@ -54,4 +54,24 @@ final class Remises
 
         return 0;
     }
+
+    /**
+     * R10 : retient une seule remise, avec priorité à la durée en cas d'égalité.
+     * @return array{type: string, taux: int, montant: int}
+     */
+    public static function choisir(int $tauxDuree, int $tauxFidelite, int $sousTotal): array
+    {
+        if ($tauxDuree === 0 && $tauxFidelite === 0) {
+            return ['type' => 'aucune', 'taux' => 0, 'montant' => 0];
+        }
+
+        $dureeRetenue = $tauxDuree >= $tauxFidelite;
+        $taux = $dureeRetenue ? $tauxDuree : $tauxFidelite;
+
+        return [
+            'type' => $dureeRetenue ? 'longue durée' : 'fidélité',
+            'taux' => $taux,
+            'montant' => intdiv($sousTotal * $taux + 50, 100),
+        ];
+    }
 }
