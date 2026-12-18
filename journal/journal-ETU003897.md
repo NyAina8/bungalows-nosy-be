@@ -27,6 +27,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 8 | 18/12 14h51 | 2 | Intégration des calculs du devis (R5 à R12) | `7b6ccdc` | 9/9 scénarios du TP réussis | Centralisation des calculs dans Devis.php pour réutilisation au niveau 3 |
 | 9 | 18/12 15h28 | 3 | Calcul des pénalités d'annulation (R13) | `be67798` | 13/13 tests réussis | Table de décision, pénalité, remboursement et reste à payer |
 | 10 | 18/12 15h33 | 3 | Doublement des seuils d'annulation en haute saison (R14) | `afff87a` | 16/16 tests réussis | Réutilisation de R5 pour déterminer la saison d'arrivée |
+| 11 | 18/12 15h46 | 3 | Intégration de la route d'annulation des réservations | `9add80a` | 5/5 tests réussis | Annulation logique, gestion des refus et libération du bungalow |
 
 ## Relectures croisées
 
