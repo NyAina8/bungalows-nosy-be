@@ -22,6 +22,7 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 3 | 18/12 11h41 | 1 | Contrôle de durée et du nombre d'adultes (R4) | `a79daba` | 5 tests réussis : durée, adultes, erreurs cumulées et enfants négatifs | Réutilisation de Dates::ecartJours() |
 | 4 | 18/12 12h33 | 1 | Intégration des validations dans POST /devis | `27aa38f` | 15/15 tests HTTP réussis avec curl | Intégration de R1, R2, R3 et R4 |
 | 5 | 18/12 13h08 | 2 | Tarification selon les saisons (R5) | `09659cd` | 14/14 tests réussis sur les bornes des saisons | Pourcentages entiers et gestion du changement d'année |
+| 6 | 18/12 13h19 | 2 | Majoration du week-end et arrondi tarifaire (R6) | `be71730` | 8/8 tests réussis | Cumul des coefficients et arrondi entier |
 
 ## Relectures croisées
 
