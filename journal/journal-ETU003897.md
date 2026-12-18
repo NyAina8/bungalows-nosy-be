@@ -43,7 +43,8 @@ Messages de commit : une phrase courte en français, à l'infinitif ou au nom. E
 | 2 | `c8b47ff` | R10 : non-cumul et arrondis corrects. 12/12 tests réussis. | Aucun correctif nécessaire |
 | 2 | `79c04b9` | R11 : taxe conforme. 10/10 tests réussis. Heure du journal à corriger. | `9013f5b` |
 | 2 | `3153029` | R12 : acompte conforme. 18/18 tests réussis. | Aucun correctif nécessaire |
-| 3 | | | |
+| 3 | `06afda4` | R15 conforme. Transaction sécurisée, revalidation et recalcul des montants. 33 tests réussis. Problème de masquage de l'exception initiale lors d'un rollback automatique signalé. Après correction, 35/35 tests R15 réussis selon B. | `9d058e8` |
+| 3 | `43f29eb` | Script de concurrence conforme. Double réservation démontrée sans protection et empêchée avec BEGIN IMMEDIATE. 10/10 essais HTTP simultanés réussis. Base principale inchangée. | Aucun correctif nécessaire |
 
 ## Étiquettes de fin de niveau posées par moi
 
